@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="FindIt admin console — manage all lost & found reports, match items, and oversee recovery." />
+  <meta name="theme-color" content="#C2683D" />
+  <title>Admin Console · FindIt</title>
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23C2683D' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cline x1='21' y1='21' x2='16.65' y2='16.65'/%3E%3C/svg%3E" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/styles.css?v=3" />
+  <link rel="stylesheet" href="css/dashboard.css?v=3" />
+  <link rel="stylesheet" href="css/admin.css?v=3" />
+</head>
+<body class="dash-body">
+  <a class="skip-link" href="#reports">Skip to reports</a>
+
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="admin.html" aria-label="FindIt admin">
+        <span class="brand__mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+        </span>
+        <span class="brand__name">Find<span class="brand__accent">It</span></span>
+        <span class="admin-pill">Admin</span>
+      </a>
+
+      <button class="nav__toggle" id="navToggle" aria-expanded="false" aria-controls="navMenu" aria-label="Toggle navigation">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="nav__menu" id="navMenu" aria-label="Admin">
+        <a class="nav__link" href="#overview">Overview</a>
+        <a class="nav__link" href="#reports">Reports</a>
+        <div class="nav__actions">
+          <span class="user-chip" id="userChip" title="Signed in as admin">
+            <span class="user-chip__avatar" id="userAvatar" aria-hidden="true"></span>
+            <span class="user-chip__email" id="userEmail">…</span>
+          </span>
+          <button class="btn btn--ghost" id="logoutBtn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
+            Log out
+          </button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container dash">
+    <section class="dash__welcome">
+      <div>
+        <h1 class="dash__title">Admin Console</h1>
+        <p class="dash__subtitle">Manage every report, match lost items with found ones, and oversee recoveries.</p>
+      </div>
+    </section>
+
+    <!-- ============ OVERVIEW ============ -->
+    <section id="overview" aria-label="Overview">
+      <div class="admin-stats">
+        <article class="stat-card"><span class="stat-card__ic stat-card__ic--blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg></span><div><p class="stat-card__value" id="statTotal">0</p><p class="stat-card__label">Total Reports</p></div></article>
+        <article class="stat-card"><span class="stat-card__ic stat-card__ic--clay"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg></span><div><p class="stat-card__value" id="statLost">0</p><p class="stat-card__label">Lost Items</p></div></article>
+        <article class="stat-card"><span class="stat-card__ic stat-card__ic--teal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg></span><div><p class="stat-card__value" id="statFound">0</p><p class="stat-card__label">Found Items</p></div></article>
+        <article class="stat-card"><span class="stat-card__ic stat-card__ic--amber"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg></span><div><p class="stat-card__value" id="statActive">0</p><p class="stat-card__label">Active</p></div></article>
+        <article class="stat-card"><span class="stat-card__ic stat-card__ic--teal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></span><div><p class="stat-card__value" id="statMatched">0</p><p class="stat-card__label">Matched</p></div></article>
+        <article class="stat-card"><span class="stat-card__ic stat-card__ic--green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg></span><div><p class="stat-card__value" id="statRecovered">0</p><p class="stat-card__label">Recovered</p></div></article>
+      </div>
+    </section>
+
+    <!-- ============ ALL REPORTS ============ -->
+    <section id="reports" aria-labelledby="reports-title">
+      <div class="reports-head">
+        <div>
+          <h2 class="dash-h2" id="reports-title">All Reports</h2>
+          <p class="dash-muted">Update status, match items, or remove any report.</p>
+        </div>
+        <div class="seg" role="tablist" aria-label="Filter by type">
+          <button class="seg__btn is-active" role="tab" aria-selected="true" data-seg="all">All</button>
+          <button class="seg__btn" role="tab" aria-selected="false" data-seg="lost">Lost</button>
+          <button class="seg__btn" role="tab" aria-selected="false" data-seg="found">Found</button>
+        </div>
+      </div>
+
+      <div class="toolbar" role="search">
+        <div class="toolbar__search">
+          <svg class="toolbar__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+          <input type="search" id="searchInput" placeholder="Search by item, name, location…" aria-label="Search reports" />
+        </div>
+        <div class="toolbar__filters">
+          <label class="visually-hidden" for="filterStatus">Filter by status</label>
+          <select id="filterStatus" aria-label="Filter by status">
+            <option value="">All Statuses</option>
+            <option>Reported</option><option>Under Review</option><option>Matched</option><option>Recovered</option>
+          </select>
+        </div>
+      </div>
+
+      <p class="results-meta" id="resultsMeta" aria-live="polite"></p>
+      <div class="reports-grid" id="reportsGrid" aria-live="polite"></div>
+
+      <div class="empty-state" id="emptyState" hidden>
+        <span class="empty-state__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg></span>
+        <p class="empty-state__title">No matching reports</p>
+        <p class="empty-state__desc">Try adjusting your search or filters.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__bar">
+      <p>© <span id="year"></span> FindIt · Admin</p>
+      <a href="index.html">Back to home</a>
+    </div>
+  </footer>
+
+  <!-- Match modal -->
+  <div class="modal" id="matchModal" hidden>
+    <div class="modal__overlay" data-close></div>
+    <div class="modal__box modal__box--wide" role="dialog" aria-labelledby="matchTitle" aria-modal="true">
+      <h3 id="matchTitle" class="modal__title">Match item</h3>
+      <p class="modal__desc" id="matchDesc"></p>
+      <div class="match-list" id="matchList"></div>
+      <div class="modal__actions">
+        <button class="btn btn--ghost" data-close>Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Delete modal -->
+  <div class="modal" id="deleteModal" hidden>
+    <div class="modal__overlay" data-close></div>
+    <div class="modal__box" role="alertdialog" aria-labelledby="modalTitle" aria-describedby="modalDesc">
+      <h3 id="modalTitle" class="modal__title">Delete this report?</h3>
+      <p id="modalDesc" class="modal__desc">“<span id="modalItem"></span>” will be permanently removed. This can’t be undone.</p>
+      <div class="modal__actions">
+        <button class="btn btn--ghost" data-close>Cancel</button>
+        <button class="btn btn--danger" id="confirmDelete">Delete report</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-stack" id="toastStack" aria-live="assertive" aria-atomic="true"></div>
+
+  <script type="module" src="js/admin.js"></script>
+</body>
+</html>

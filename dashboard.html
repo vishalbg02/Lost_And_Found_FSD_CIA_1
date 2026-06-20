@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="FindIt dashboard — report lost or found items, exchange contacts, and track recovery status." />
+  <meta name="theme-color" content="#C2683D" />
+  <title>Dashboard · FindIt</title>
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23C2683D' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cline x1='21' y1='21' x2='16.65' y2='16.65'/%3E%3C/svg%3E" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/styles.css?v=3" />
+  <link rel="stylesheet" href="css/dashboard.css?v=3" />
+</head>
+<body class="dash-body">
+  <a class="skip-link" href="#report">Skip to report form</a>
+
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="dashboard.html" aria-label="FindIt dashboard">
+        <span class="brand__mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+        </span>
+        <span class="brand__name">Find<span class="brand__accent">It</span></span>
+      </a>
+
+      <button class="nav__toggle" id="navToggle" aria-expanded="false" aria-controls="navMenu" aria-label="Toggle navigation">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="nav__menu" id="navMenu" aria-label="Dashboard">
+        <a class="nav__link" href="#report">Report</a>
+        <a class="nav__link" href="#stats">Statistics</a>
+        <a class="nav__link" href="#reports">Reports</a>
+        <div class="nav__actions">
+          <span class="user-chip" id="userChip" title="Signed in">
+            <span class="user-chip__avatar" id="userAvatar" aria-hidden="true"></span>
+            <span class="user-chip__email" id="userEmail">…</span>
+          </span>
+          <button class="btn btn--ghost" id="logoutBtn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
+            Log out
+          </button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container dash">
+    <section class="dash__welcome">
+      <div>
+        <h1 class="dash__title">Welcome back<span id="welcomeName"></span></h1>
+        <p class="dash__subtitle">Report a lost item, log something you found, and track everything across campus.</p>
+      </div>
+      <a class="btn btn--primary" href="#report">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+        New report
+      </a>
+    </section>
+
+    <!-- ============ STATISTICS ============ -->
+    <section id="stats" aria-label="Statistics">
+      <div class="stats-grid">
+        <article class="stat-card">
+          <span class="stat-card__ic stat-card__ic--blue">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg>
+          </span>
+          <div><p class="stat-card__value" id="statTotal">0</p><p class="stat-card__label">Total Reports</p></div>
+        </article>
+        <article class="stat-card">
+          <span class="stat-card__ic stat-card__ic--amber">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+          </span>
+          <div><p class="stat-card__value" id="statActive">0</p><p class="stat-card__label">Active Reports</p></div>
+        </article>
+        <article class="stat-card">
+          <span class="stat-card__ic stat-card__ic--green">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+          </span>
+          <div><p class="stat-card__value" id="statRecovered">0</p><p class="stat-card__label">Recovered Items</p></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============ REPORT FORM ============ -->
+    <section class="report-section" id="report" aria-labelledby="report-title">
+      <div class="report-section__head">
+        <h2 class="dash-h2" id="report-title">Report an Item</h2>
+        <p class="dash-muted">Lost something or found something? Tell us the details and leave a contact.</p>
+      </div>
+
+      <!-- Lost / Found toggle -->
+      <div class="type-toggle" role="tablist" aria-label="Report type">
+        <button type="button" class="type-toggle__btn is-active" id="typeLost" role="tab" aria-selected="true" data-type="lost">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+          I lost an item
+        </button>
+        <button type="button" class="type-toggle__btn" id="typeFound" role="tab" aria-selected="false" data-type="found">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg>
+          I found an item
+        </button>
+      </div>
+
+      <form id="reportForm" class="report-form" novalidate>
+        <div class="form-grid">
+          <div class="field">
+            <label for="itemName">Item Name <span class="req" aria-hidden="true">*</span></label>
+            <input type="text" id="itemName" name="itemName" placeholder="e.g. Black leather wallet" maxlength="60" autocomplete="off" aria-required="true" aria-describedby="err-itemName" />
+            <span class="field__error" id="err-itemName" role="alert"></span>
+          </div>
+
+          <div class="field">
+            <label for="category">Category <span class="req" aria-hidden="true">*</span></label>
+            <select id="category" name="category" aria-required="true" aria-describedby="err-category">
+              <option value="">Select a category</option>
+              <option>ID Card</option><option>Wallet</option><option>Keys</option>
+              <option>Earbuds</option><option>Water Bottle</option><option>Charger</option>
+              <option>Calculator</option><option>Bag</option><option>Documents</option><option>Other</option>
+            </select>
+            <span class="field__error" id="err-category" role="alert"></span>
+          </div>
+
+          <div class="field">
+            <label for="date" id="lbl-date">Date Lost <span class="req" aria-hidden="true">*</span></label>
+            <input type="date" id="date" name="date" aria-required="true" aria-describedby="err-date" />
+            <span class="field__error" id="err-date" role="alert"></span>
+          </div>
+
+          <div class="field">
+            <label for="location" id="lbl-location">Last Seen Location <span class="req" aria-hidden="true">*</span></label>
+            <input type="text" id="location" name="location" placeholder="e.g. Central Library, 2nd floor" maxlength="80" autocomplete="off" aria-required="true" aria-describedby="err-location" />
+            <span class="field__error" id="err-location" role="alert"></span>
+          </div>
+
+          <div class="field">
+            <label for="reporterName">Your Name <span class="req" aria-hidden="true">*</span></label>
+            <input type="text" id="reporterName" name="reporterName" placeholder="e.g. Aditya Verma" maxlength="50" autocomplete="name" aria-required="true" aria-describedby="err-reporterName" />
+            <span class="field__error" id="err-reporterName" role="alert"></span>
+          </div>
+
+          <div class="field">
+            <label for="email">Contact Email <span class="req" aria-hidden="true">*</span></label>
+            <input type="email" id="email" name="email" placeholder="you@college.edu" autocomplete="email" aria-required="true" aria-describedby="err-email" />
+            <span class="field__error" id="err-email" role="alert"></span>
+          </div>
+
+          <div class="field">
+            <label for="phone">Phone <span class="muted-label">(optional)</span></label>
+            <input type="tel" id="phone" name="phone" placeholder="e.g. +91 98765 43210" maxlength="20" autocomplete="tel" aria-describedby="err-phone" />
+            <span class="field__error" id="err-phone" role="alert"></span>
+          </div>
+
+          <!-- Found only -->
+          <div class="field" id="heldAtField" hidden>
+            <label for="heldAt">Where is it kept? <span class="req" aria-hidden="true">*</span></label>
+            <input type="text" id="heldAt" name="heldAt" placeholder="e.g. Security office / With me" maxlength="80" autocomplete="off" aria-describedby="err-heldAt" />
+            <span class="field__error" id="err-heldAt" role="alert"></span>
+          </div>
+
+          <div class="field">
+            <label for="image">Item Image <span class="muted-label">(optional)</span></label>
+            <input type="file" id="image" name="image" accept="image/*" aria-describedby="err-image image-hint" />
+            <span class="field__hint" id="image-hint">JPG or PNG. Compressed automatically.</span>
+            <span class="field__error" id="err-image" role="alert"></span>
+            <div class="image-preview" id="imagePreview" hidden>
+              <img id="imagePreviewImg" alt="Preview of the item you are about to report" />
+              <button type="button" class="image-preview__remove" id="imageRemove" aria-label="Remove image">Remove</button>
+            </div>
+          </div>
+
+          <div class="field field--full">
+            <label for="description">Description <span class="req" aria-hidden="true">*</span></label>
+            <textarea id="description" name="description" rows="4" maxlength="300" placeholder="Describe distinguishing features — color, brand, stickers, contents…" aria-required="true" aria-describedby="err-description desc-count"></textarea>
+            <div class="field__foot">
+              <span class="field__error" id="err-description" role="alert"></span>
+              <span class="char-count" id="desc-count" aria-live="polite">0 / 300</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button type="reset" class="btn btn--ghost" id="resetBtn">Clear</button>
+          <button type="submit" class="btn btn--primary" id="submitBtn">Submit Report</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- ============ REPORTS + TOOLBAR ============ -->
+    <section id="reports" aria-labelledby="reports-title">
+      <div class="reports-head">
+        <div>
+          <h2 class="dash-h2" id="reports-title">Lost &amp; Found Reports</h2>
+          <p class="dash-muted">Browse the campus feed, filter by type, or see just your reports.</p>
+        </div>
+        <div class="seg" role="tablist" aria-label="Filter reports">
+          <button class="seg__btn is-active" id="segAll" role="tab" aria-selected="true" data-seg="all">All</button>
+          <button class="seg__btn" id="segLost" role="tab" aria-selected="false" data-seg="lost">Lost</button>
+          <button class="seg__btn" id="segFound" role="tab" aria-selected="false" data-seg="found">Found</button>
+          <button class="seg__btn" id="segMine" role="tab" aria-selected="false" data-seg="mine">My Reports</button>
+        </div>
+      </div>
+
+      <div class="toolbar" role="search">
+        <div class="toolbar__search">
+          <svg class="toolbar__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+          <input type="search" id="searchInput" placeholder="Search by item, name, location…" aria-label="Search reports" />
+        </div>
+        <div class="toolbar__filters">
+          <label class="visually-hidden" for="filterCategory">Filter by category</label>
+          <select id="filterCategory" aria-label="Filter by category">
+            <option value="">All Categories</option>
+            <option>ID Card</option><option>Wallet</option><option>Keys</option>
+            <option>Earbuds</option><option>Water Bottle</option><option>Charger</option>
+            <option>Calculator</option><option>Bag</option><option>Documents</option><option>Other</option>
+          </select>
+          <label class="visually-hidden" for="filterStatus">Filter by status</label>
+          <select id="filterStatus" aria-label="Filter by status">
+            <option value="">All Statuses</option>
+            <option>Reported</option><option>Under Review</option><option>Matched</option><option>Recovered</option>
+          </select>
+        </div>
+      </div>
+
+      <p class="results-meta" id="resultsMeta" aria-live="polite"></p>
+      <div class="reports-grid" id="reportsGrid" aria-live="polite"></div>
+
+      <div class="empty-state" id="emptyState" hidden>
+        <span class="empty-state__ic">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+        </span>
+        <p class="empty-state__title">No matching reports</p>
+        <p class="empty-state__desc">Try adjusting your search, filters, or segment.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__bar">
+      <p>© <span id="year"></span> FindIt · MCA CIA Project</p>
+      <a href="index.html">Back to home</a>
+    </div>
+  </footer>
+
+  <!-- Delete confirmation modal -->
+  <div class="modal" id="deleteModal" hidden>
+    <div class="modal__overlay" data-close></div>
+    <div class="modal__box" role="alertdialog" aria-labelledby="modalTitle" aria-describedby="modalDesc">
+      <h3 id="modalTitle" class="modal__title">Delete this report?</h3>
+      <p id="modalDesc" class="modal__desc">“<span id="modalItem"></span>” will be permanently removed. This can’t be undone.</p>
+      <div class="modal__actions">
+        <button class="btn btn--ghost" data-close>Cancel</button>
+        <button class="btn btn--danger" id="confirmDelete">Delete report</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-stack" id="toastStack" aria-live="assertive" aria-atomic="true"></div>
+
+  <script type="module" src="js/dashboard.js"></script>
+</body>
+</html>

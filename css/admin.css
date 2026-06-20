@@ -1,0 +1,35 @@
+/* ============================================================
+   admin.css — Admin console specifics
+   (reuses cards/stats/toolbar/modal from dashboard.css)
+   ============================================================ */
+
+.admin-pill {
+  margin-left: 8px; font-size: 0.68rem; font-weight: 700; letter-spacing: .04em;
+  text-transform: uppercase; color: #fff; background: var(--ink);
+  padding: 3px 9px; border-radius: var(--r-full);
+}
+
+/* 6-up overview stats */
+.admin-stats {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--sp-4);
+  margin-bottom: var(--sp-7);
+}
+.stat-card__ic--clay { background: var(--primary-tint); color: var(--primary); }
+.stat-card__ic--teal { background: #DCEBEC; color: #2F6E7A; }
+
+/* Match modal candidate list */
+.modal__box--wide { max-width: 560px; }
+.match-list { margin-top: var(--sp-4); max-height: 50vh; overflow-y: auto; display: flex; flex-direction: column; gap: var(--sp-3); }
+.match-row {
+  display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3);
+  padding: var(--sp-3) var(--sp-4); border: 1px solid var(--border); border-radius: var(--r-md);
+  background: var(--surface); transition: .15s var(--ease);
+}
+.match-row:hover { border-color: var(--border-strong); background: var(--surface-2); }
+.match-row__info { min-width: 0; }
+.match-row__name { font-weight: 700; font-size: 0.96rem; }
+.match-row__meta { color: var(--muted); font-size: 0.82rem; margin-top: 2px; }
+.match-row__empty { color: var(--muted); text-align: center; padding: var(--sp-6) var(--sp-3); }
+
+@media (max-width: 900px) { .admin-stats { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 520px) { .admin-stats { grid-template-columns: 1fr; } }

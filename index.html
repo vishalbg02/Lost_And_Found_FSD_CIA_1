@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="FindIt — the smart digital lost & found portal for campus. Report lost items, track their recovery status, and reconnect with what matters." />
+  <meta name="theme-color" content="#2563EB" />
+  <title>FindIt — Smart Digital Lost &amp; Found for Campus</title>
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232563EB' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cline x1='21' y1='21' x2='16.65' y2='16.65'/%3E%3C/svg%3E" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/styles.css?v=3" />
+  <link rel="stylesheet" href="css/landing.css?v=3" />
+</head>
+<body>
+  <a class="skip-link" href="#features">Skip to content</a>
+
+  <!-- ============ NAV ============ -->
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="index.html" aria-label="FindIt home">
+        <span class="brand__mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+        </span>
+        <span class="brand__name">Find<span class="brand__accent">It</span></span>
+      </a>
+
+      <button class="nav__toggle" id="navToggle" aria-expanded="false" aria-controls="navMenu" aria-label="Toggle navigation">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="nav__menu" id="navMenu" aria-label="Primary">
+        <a class="nav__link" href="#features">Features</a>
+        <a class="nav__link" href="#how">How it works</a>
+        <a class="nav__link" href="#showcase">Product</a>
+        <a class="nav__link" href="#faq">FAQ</a>
+        <div class="nav__actions" id="navActions">
+          <a class="btn btn--ghost" href="login.html">Log in</a>
+          <a class="btn btn--primary" href="login.html#signup">Get started</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ============ HERO ============ -->
+    <section class="hero">
+      <div class="hero__bg" aria-hidden="true"></div>
+      <div class="container hero__inner">
+        <div class="hero__copy reveal">
+          <span class="hero__pill">
+            <span class="hero__pill-dot" aria-hidden="true"></span>
+            Smart Digital Lost &amp; Found
+          </span>
+          <h1 class="hero__title">Lost something on campus? <span>Find it, fast.</span></h1>
+          <p class="hero__sub">
+            FindIt replaces scattered WhatsApp groups and notice boards with one organized portal —
+            report what you've lost or found, track its status, and get reunited with what matters.
+          </p>
+          <div class="hero__cta">
+            <a class="btn btn--primary btn--lg" href="login.html#signup">
+              Report a lost item
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+            </a>
+            <a class="btn btn--ghost btn--lg" href="#how">See how it works</a>
+          </div>
+          <div class="hero__trust">
+            <div class="hero__avatars" aria-hidden="true">
+              <span style="--c:#E3C3A2"></span><span style="--c:#CCD7AC"></span>
+              <span style="--c:#E8D098"></span><span style="--c:#DDB9A6"></span>
+            </div>
+            <p>Trusted by students across <strong>12+ departments</strong></p>
+          </div>
+        </div>
+
+        <!-- Product mockup -->
+        <div class="hero__mock reveal" data-delay="2" aria-hidden="true">
+          <div class="mock">
+            <div class="mock__chrome">
+              <span class="mock__dot" style="--c:#FF5F57"></span>
+              <span class="mock__dot" style="--c:#FEBC2E"></span>
+              <span class="mock__dot" style="--c:#28C840"></span>
+              <span class="mock__url">findit.app/dashboard</span>
+            </div>
+            <div class="mock__body">
+              <div class="mock__stats">
+                <div class="mock__stat">
+                  <span class="mock__stat-label">Total</span>
+                  <span class="mock__stat-value">128</span>
+                </div>
+                <div class="mock__stat">
+                  <span class="mock__stat-label">Active</span>
+                  <span class="mock__stat-value">41</span>
+                </div>
+                <div class="mock__stat mock__stat--accent">
+                  <span class="mock__stat-label">Recovered</span>
+                  <span class="mock__stat-value">87</span>
+                </div>
+              </div>
+              <div class="mock__card">
+                <div class="mock__thumb"></div>
+                <div class="mock__lines">
+                  <div class="mock__top">
+                    <span class="mock__title-line"></span>
+                    <span class="badge badge--matched">Matched</span>
+                  </div>
+                  <span class="mock__line"></span>
+                  <span class="mock__line mock__line--short"></span>
+                </div>
+              </div>
+              <div class="mock__card">
+                <div class="mock__thumb mock__thumb--alt"></div>
+                <div class="mock__lines">
+                  <div class="mock__top">
+                    <span class="mock__title-line"></span>
+                    <span class="badge badge--recovered">Recovered</span>
+                  </div>
+                  <span class="mock__line"></span>
+                  <span class="mock__line mock__line--short"></span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="hero__float hero__float--1">
+            <span class="hero__float-ic" style="--bg:var(--success-tint);--fg:var(--success)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            </span>
+            <div><strong>Item recovered</strong><span>Wallet · 2 min ago</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ TRUST / STATS BAND ============ -->
+    <section class="band reveal" aria-label="Key numbers">
+      <div class="container band__grid">
+        <div class="band__item"><span class="band__num">1,200+</span><span class="band__lbl">Items reported</span></div>
+        <div class="band__item"><span class="band__num">780+</span><span class="band__lbl">Items recovered</span></div>
+        <div class="band__item"><span class="band__num">~3 min</span><span class="band__lbl">Avg. time to report</span></div>
+        <div class="band__item"><span class="band__num">12+</span><span class="band__lbl">Departments onboard</span></div>
+      </div>
+    </section>
+
+    <!-- ============ FEATURES ============ -->
+    <section class="section" id="features">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Features</span>
+          <h2 class="section-title">Everything you need to recover lost items</h2>
+          <p class="section-desc">A focused toolkit that turns chaos into a clear, trackable process.</p>
+        </div>
+
+        <div class="features">
+          <article class="feature reveal" data-delay="1">
+            <span class="feature__ic">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="12" y1="18" x2="12" y2="12"></line><line x1="9" y1="15" x2="15" y2="15"></line></svg>
+            </span>
+            <h3>Lost &amp; found reporting</h3>
+            <p>Report a lost item or log something you found in under a minute, with smart validation.</p>
+          </article>
+
+          <article class="feature reveal" data-delay="2">
+            <span class="feature__ic">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>
+            </span>
+            <h3>Live status tracking</h3>
+            <p>Follow each item from Reported to Under Review, Matched, and finally Recovered.</p>
+          </article>
+
+          <article class="feature reveal" data-delay="3">
+            <span class="feature__ic">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+            </span>
+            <h3>Instant search &amp; filters</h3>
+            <p>Find anything in seconds by keyword, category, or status — no page reloads.</p>
+          </article>
+
+          <article class="feature reveal" data-delay="1">
+            <span class="feature__ic">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>
+            </span>
+            <h3>Photo evidence</h3>
+            <p>Attach an image — compressed automatically — so matches are quick and confident.</p>
+          </article>
+
+          <article class="feature reveal" data-delay="2">
+            <span class="feature__ic">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+            </span>
+            <h3>Recovery statistics</h3>
+            <p>A live dashboard shows totals, active cases, and successful recoveries at a glance.</p>
+          </article>
+
+          <article class="feature reveal" data-delay="3">
+            <span class="feature__ic">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><polyline points="9 12 11 14 15 10"></polyline></svg>
+            </span>
+            <h3>Admin verification &amp; matching</h3>
+            <p>Admins review reports and pair lost items with found ones, so contacts connect with confidence.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ HOW IT WORKS ============ -->
+    <section class="section how" id="how">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">How it works</span>
+          <h2 class="section-title">From lost to found in three steps</h2>
+          <p class="section-desc">No more asking around — just a clear, trackable path to recovery.</p>
+        </div>
+
+        <ol class="steps">
+          <li class="step reveal" data-delay="1">
+            <span class="step__num">1</span>
+            <h3>Report it</h3>
+            <p>Sign in and fill the quick form — item, category, last-seen location, and a photo.</p>
+          </li>
+          <li class="step reveal" data-delay="2">
+            <span class="step__num">2</span>
+            <h3>Track it</h3>
+            <p>Watch the status update as administration reviews and matches found items.</p>
+          </li>
+          <li class="step reveal" data-delay="3">
+            <span class="step__num">3</span>
+            <h3>Recover it</h3>
+            <p>Get matched, collect your item, and mark it recovered. Done.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============ PRODUCT SHOWCASE ============ -->
+    <section class="section showcase" id="showcase">
+      <div class="container">
+        <div class="showcase__row reveal">
+          <div class="showcase__copy">
+            <span class="eyebrow">The dashboard</span>
+            <h2 class="section-title">A clear view of every report</h2>
+            <p class="section-desc">Cards show the photo, category, location, date, and a colour-coded status badge — so you always know exactly where things stand.</p>
+            <ul class="checklist">
+              <li>Colour-coded status badges</li>
+              <li>Filter by category &amp; status instantly</li>
+              <li>Switch between the campus feed and your own reports</li>
+            </ul>
+          </div>
+          <div class="showcase__visual">
+            <div class="panel">
+              <div class="panel__toolbar">
+                <span class="panel__search">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                  Search reports
+                </span>
+                <span class="panel__chip">All</span>
+                <span class="panel__chip panel__chip--active">My reports</span>
+              </div>
+              <div class="panel__cards">
+                <div class="pcard"><div class="pcard__thumb"></div><span class="pcard__t"></span><span class="pcard__s"></span><span class="badge badge--reported">Reported</span></div>
+                <div class="pcard"><div class="pcard__thumb pcard__thumb--b"></div><span class="pcard__t"></span><span class="pcard__s"></span><span class="badge badge--review">Under Review</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="showcase__row showcase__row--reverse reveal">
+          <div class="showcase__copy">
+            <span class="eyebrow">Validation &amp; trust</span>
+            <h2 class="section-title">Right details, every time</h2>
+            <p class="section-desc">Smart client-side validation catches mistakes before they happen, with clear inline messages and friendly success states.</p>
+            <ul class="checklist">
+              <li>Required-field &amp; email validation</li>
+              <li>Character limits with live counters</li>
+              <li>Helpful errors, not cryptic warnings</li>
+            </ul>
+          </div>
+          <div class="showcase__visual">
+            <div class="panel panel--form">
+              <span class="form-row"><span class="form-lbl"></span><span class="form-input"></span></span>
+              <span class="form-row"><span class="form-lbl"></span><span class="form-input form-input--ok"></span><span class="form-tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span></span>
+              <span class="form-row"><span class="form-lbl"></span><span class="form-input form-input--err"></span></span>
+              <span class="form-err">Enter a valid email address.</span>
+              <span class="form-btn">Submit report</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FAQ ============ -->
+    <section class="section faq" id="faq">
+      <div class="container faq__wrap">
+        <div class="section-head section-head--left reveal">
+          <span class="eyebrow">FAQ</span>
+          <h2 class="section-title">Questions, answered</h2>
+        </div>
+
+        <div class="accordion reveal" id="accordion">
+          <div class="acc-item">
+            <button class="acc-q" aria-expanded="false">
+              Who can use FindIt?
+              <svg class="acc-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>
+            <div class="acc-a"><p>Any student with a campus email can create an account and report or track lost items. Administration and security staff use the same feed to review and match found items.</p></div>
+          </div>
+          <div class="acc-item">
+            <button class="acc-q" aria-expanded="false">
+              Do I need to create an account?
+              <svg class="acc-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>
+            <div class="acc-a"><p>Yes — a quick email &amp; password sign-up keeps every report tied to a real person, which makes matching safe and accountable.</p></div>
+          </div>
+          <div class="acc-item">
+            <button class="acc-q" aria-expanded="false">
+              What happens after I report an item?
+              <svg class="acc-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>
+            <div class="acc-a"><p>Your report enters the campus feed with a “Reported” status. As it’s reviewed and matched against found items, the status updates so you always know what’s happening.</p></div>
+          </div>
+          <div class="acc-item">
+            <button class="acc-q" aria-expanded="false">
+              Can I add a photo of my item?
+              <svg class="acc-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>
+            <div class="acc-a"><p>Absolutely. Photos make matching far easier. Images are compressed in your browser before upload, so reports stay fast and lightweight.</p></div>
+          </div>
+          <div class="acc-item">
+            <button class="acc-q" aria-expanded="false">
+              Is my data secure?
+              <svg class="acc-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>
+            <div class="acc-a"><p>Reports are stored securely in Firebase. You can only edit or delete the reports you created, and access requires a signed-in account.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FINAL CTA ============ -->
+    <section class="cta reveal">
+      <div class="container cta__inner">
+        <h2 class="cta__title">Lost something? Don’t leave it to chance.</h2>
+        <p class="cta__sub">Create your account and report your first item in under a minute.</p>
+        <div class="cta__actions">
+          <a class="btn btn--light btn--lg" href="login.html#signup">Get started — it’s free</a>
+          <a class="btn btn--outline-light btn--lg" href="login.html">I already have an account</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="site-footer__grid">
+        <div class="site-footer__brandcol">
+          <a class="brand" href="index.html">
+            <span class="brand__mark" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+            </span>
+            <span class="brand__name">Find<span class="brand__accent">It</span></span>
+          </a>
+          <p class="site-footer__tag">A smart digital lost &amp; found ecosystem, built to reunite students with their belongings.</p>
+        </div>
+        <div class="site-footer__col">
+          <h4>Product</h4>
+          <a href="#features">Features</a>
+          <a href="#how">How it works</a>
+          <a href="#showcase">Dashboard</a>
+        </div>
+        <div class="site-footer__col">
+          <h4>Account</h4>
+          <a href="login.html">Log in</a>
+          <a href="login.html#signup">Sign up</a>
+          <a href="dashboard.html">Dashboard</a>
+        </div>
+        <div class="site-footer__col">
+          <h4>Resources</h4>
+          <a href="#faq">FAQ</a>
+          <a href="#showcase">Product tour</a>
+          <a href="#features">Why FindIt</a>
+        </div>
+      </div>
+      <div class="site-footer__bar">
+        <p>© <span id="year"></span> FindIt · MCA CIA Project</p>
+        <p>Built with HTML, CSS, JavaScript &amp; Firebase</p>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="js/landing.js"></script>
+</body>
+</html>
